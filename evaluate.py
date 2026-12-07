@@ -12,7 +12,7 @@ from pipelines import (
     run_standard_rag,
     run_deep_rag,
 )
-
+from router import choose_route
 
 PROJECT_DIR = Path(__file__).resolve().parent
 CASES_PATH = PROJECT_DIR / "evaluation_cases.json"
@@ -23,6 +23,15 @@ PIPELINES = {
     "standard": run_standard_rag,
     "deep": run_deep_rag,
 }
+
+def run_evaluation_pipeline(route, question, record):
+    if route == "auto":
+        decision = choose_route(question)
+        record["selected_route"] = decision["route"]
+        record["routing_reason"] = decision["reason"]
+        route = decision["route"]
+
+    return PIPELINES[route](question)
 
 def ask_grade():
     while True:
@@ -45,7 +54,7 @@ def ask_grade():
 def print_summary(records):
     print("\nEvaluation summary — startup costs included")
 
-    for route in PIPELINES:
+    for route in dict.fromkeys(row["route"] for row in records):
         route_records = [
             row for row in records
             if row["route"] == route
@@ -85,6 +94,11 @@ def main(argv=None):
         "--no-grade", action="store_true",
         help="Save answers and metrics without asking for manual grades.",
     )
+    parser.add_argument(
+        "--include-auto",
+        action="store_true",
+        help="Evaluate automatic routing alongside the three fixed pipelines.",
+    )
     args = parser.parse_args(argv)
 
     cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
@@ -98,10 +112,12 @@ def main(argv=None):
     raw_path = raw_dir / f"{run_id}.jsonl"
 
     route_names = list(PIPELINES)
+    if args.include_auto:
+        route_names.append("auto")
     records = []
 
     print(f"Cases: {len(cases)}")
-    print(f"Pipeline calls: {len(cases) * len(PIPELINES)}")
+    print(f"Pipeline calls: {len(cases) * len(route_names)}")
     print(f"Saving results to: {output_path}")
     print(f"Raw results (saved before grading): {raw_path}")
 
@@ -129,7 +145,7 @@ def main(argv=None):
 
                 succeeded = execute_and_save(
                     record,
-                    lambda: PIPELINES[route](case["question"]),
+                    lambda: run_evaluation_pipeline(route, case["question"], record),
                     raw_output,
                 )
                 if not succeeded:

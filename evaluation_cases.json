@@ -46,5 +46,11 @@
     "category": "general",
     "question": "What is 12 multiplied by 8?",
     "reference": "96."
+  },
+  {
+    "id": "policy_06",
+    "category": "document",
+    "question": "Which Nimbus plan can support a 10-person workspace, and how long does that plan retain audit logs?",
+    "reference": "Nimbus Pro. Starter supports only 3 users, while Pro supports up to 20. Pro retains audit logs for 30 days."
   }
 ]

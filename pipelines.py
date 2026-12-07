@@ -1,5 +1,6 @@
 import time
 
+from capacity import answer_capacity_question
 from config import (
     DEEP_CANDIDATE_K,
     DEEP_FINAL_K,
@@ -14,6 +15,24 @@ from database import search_chunks, search_keyword_chunks
 from model_client import generate_answer, generate_embeddings
 from prompts import build_prompt
 from retrieval import reciprocal_rank_fusion
+
+
+def answer_with_chunks(question, selected_chunks):
+    chunk_texts = [item["text"] for item in selected_chunks]
+    capacity_answer = answer_capacity_question(question, chunk_texts)
+    if capacity_answer is not None:
+        return {
+            "answer": capacity_answer,
+            "latency_seconds": 0.0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "prompt_version": None,
+        }
+
+    prompt = build_prompt(question, "\n\n".join(chunk_texts))
+    result = generate_answer(prompt)
+    result["prompt_version"] = RAG_PROMPT_VERSION
+    return result
 
 
 def run_direct(question):
@@ -61,15 +80,8 @@ def run_standard_rag(question):
             "Run python ingest.py first."
         )
 
-    selected_context = "\n\n".join(
-        item["text"] for item in selected_chunks
-    )
-
-    prompt = build_prompt(question, selected_context)
-    result = generate_answer(prompt)
-
+    result = answer_with_chunks(question, selected_chunks)
     result["pipeline"] = "standard"
-    result["prompt_version"] = RAG_PROMPT_VERSION
     result["ranking"] = selected_chunks
     result["retrieved_chunks"] = selected_chunks
 
@@ -137,15 +149,8 @@ def run_deep_rag(question):
     reranking_seconds = time.perf_counter() - rerank_start
 
     selected_chunks = reranked_results[:final_k]
-    selected_context = "\n\n".join(
-        item["text"] for item in selected_chunks
-    )
-
-    prompt = build_prompt(question, selected_context)
-    result = generate_answer(prompt)
-
+    result = answer_with_chunks(question, selected_chunks)
     result["pipeline"] = "deep"
-    result["prompt_version"] = RAG_PROMPT_VERSION
     result["ranking"] = reranked_results
     result["retrieved_chunks"] = selected_chunks
 

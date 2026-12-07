@@ -1,3 +1,4 @@
+import re
 from config import RAG_PROMPT_VERSION
 
 
@@ -67,3 +68,25 @@ def build_prompt(question, context, version=None):
         return build_prompt_v2(question, context)
 
     raise ValueError(f"Unknown prompt version: {version}")
+
+def build_capacity_check_prompt(question, context):
+    prompt = build_prompt(question, context, version="v2")
+    asks_which_plan = re.search(r"\bwhich\b[^?]*\bplans?\b", question, re.IGNORECASE)
+    has_user_requirement = re.search(
+        r"\b[0-9]+(?:-|[ \t]+)(?:person|people|users?)\b",
+        question,
+        re.IGNORECASE,
+    )
+    if not (asks_which_plan and has_user_requirement):
+        return prompt
+
+    anchor = "- Preserve numbers, units, limits, and negation exactly."
+    instruction = (
+        "- If the question asks which options meet a minimum capacity, add a "
+        "'Capacity check:' section before 'Answer:'. For each option, show its "
+        "stated capacity, the requested minimum, and whether it qualifies. "
+        "An option qualifies only if its capacity is greater than or equal to "
+        "the minimum. In 'Answer:', report the requested facts for the "
+        "qualifying option."
+    )
+    return prompt.replace(anchor, f"{anchor}\n{instruction}", 1)
