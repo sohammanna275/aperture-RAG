@@ -34,21 +34,36 @@ class CapacityTests(unittest.TestCase):
             for chunk_id in (3, 2)
         ]
 
+        questions = {
+            "original": question,
+            "team-size paraphrase": (
+                "Which Nimbus plan fits a team of 10, "
+                "and how long are its audit logs kept?"
+            ),
+            "capacity first": (
+                "I need room for 10 users. Which Nimbus plan should I choose, "
+                "and how long does it keep audit logs?"
+            ),
+        }
+
         with (
             patch.object(pipelines, "generate_embeddings", return_value=[[0.1] * 384]),
             patch.object(pipelines, "search_chunks", return_value=retrieved_chunks),
             patch.object(pipelines, "generate_answer") as generate_answer,
         ):
-            paraphrase = (
-                "Which Nimbus plan fits a team of 10, "
-                "and how long are its audit logs kept?"
-            )
-            result = pipelines.run_standard_rag(question)
-            paraphrased_result = pipelines.run_standard_rag(paraphrase)
+            for wording, text in questions.items():
+                with self.subTest(wording=wording):
+                    result = pipelines.run_standard_rag(text)
 
-        self.assertEqual(paraphrased_result["answer"], result["answer"])
-        self.assertEqual(paraphrased_result["input_tokens"], 0)
-        self.assertEqual(paraphrased_result["output_tokens"], 0)
+                    self.assertEqual(result["pipeline"], "standard")
+                    self.assertEqual(result["retrieved_chunks"], retrieved_chunks)
+                    self.assertEqual(
+                        result["answer"],
+                        "Nimbus Pro supports a 10-person workspace "
+                        "and retains audit logs for 30 days.",
+                    )
+                    self.assertEqual(result["input_tokens"], 0)
+                    self.assertEqual(result["output_tokens"], 0)
 
         generate_answer.assert_not_called()
         self.assertEqual(result["pipeline"], "standard")

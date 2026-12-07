@@ -41,6 +41,16 @@ def answer_capacity_question(question, chunks):
             question.strip(),
             re.IGNORECASE,
         )
+
+    if match is None:
+        match = re.fullmatch(
+            r"I need room for ([0-9]+) users?\.\s+"
+            r"Which Nimbus plan should I choose,?"
+            r" and how long does it keep audit logs\?",
+            question.strip(),
+            re.IGNORECASE,
+        )
+    
     if match is None:
         return None
 
