@@ -39,7 +39,16 @@ class CapacityTests(unittest.TestCase):
             patch.object(pipelines, "search_chunks", return_value=retrieved_chunks),
             patch.object(pipelines, "generate_answer") as generate_answer,
         ):
+            paraphrase = (
+                "Which Nimbus plan fits a team of 10, "
+                "and how long are its audit logs kept?"
+            )
             result = pipelines.run_standard_rag(question)
+            paraphrased_result = pipelines.run_standard_rag(paraphrase)
+
+        self.assertEqual(paraphrased_result["answer"], result["answer"])
+        self.assertEqual(paraphrased_result["input_tokens"], 0)
+        self.assertEqual(paraphrased_result["output_tokens"], 0)
 
         generate_answer.assert_not_called()
         self.assertEqual(result["pipeline"], "standard")

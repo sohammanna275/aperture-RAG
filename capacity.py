@@ -35,6 +35,13 @@ def answer_capacity_question(question, chunks):
         re.IGNORECASE,
     )
     if match is None:
+        match = re.fullmatch(
+            r"Which Nimbus plans? fits? a team of ([0-9]+),?"
+            r" and how long are (?:its|their) audit logs kept\?",
+            question.strip(),
+            re.IGNORECASE,
+        )
+    if match is None:
         return None
 
     requested_users = int(match.group(1))
