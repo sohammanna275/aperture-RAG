@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest import result
 from unittest.mock import patch
 
 import pipelines
@@ -54,7 +55,8 @@ class CapacityTests(unittest.TestCase):
             for wording, text in questions.items():
                 with self.subTest(wording=wording):
                     result = pipelines.run_standard_rag(text)
-
+                    self.assertEqual(result["answer_source"], "python_capacity")
+                    
                     self.assertEqual(result["pipeline"], "standard")
                     self.assertEqual(result["retrieved_chunks"], retrieved_chunks)
                     self.assertEqual(

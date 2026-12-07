@@ -1,3 +1,5 @@
+from unittest import result
+
 import requests
 import psycopg
 import time
@@ -53,6 +55,7 @@ def main():
         return
 
     print(f"\nPipeline used: {result['pipeline']}")
+    print(f"Answer source: {result['answer_source']}")
 
     if result["ranking"]:
         print("\nCandidate ranking:")

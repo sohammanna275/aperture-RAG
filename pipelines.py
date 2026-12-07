@@ -27,11 +27,13 @@ def answer_with_chunks(question, selected_chunks):
             "input_tokens": 0,
             "output_tokens": 0,
             "prompt_version": None,
+            "answer_source": "python_capacity",
         }
 
     prompt = build_prompt(question, "\n\n".join(chunk_texts))
     result = generate_answer(prompt)
     result["prompt_version"] = RAG_PROMPT_VERSION
+    result["answer_source"] = "ollama"
     return result
 
 
@@ -39,7 +41,7 @@ def run_direct(question):
     pipeline_start = time.perf_counter()
 
     result = generate_answer(question)
-
+    result["answer_source"] = "ollama"
     result["pipeline"] = "direct"
     result["ranking"] = []
     result["retrieved_chunks"] = []
