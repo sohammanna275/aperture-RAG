@@ -1,0 +1,56 @@
+[
+  {
+    "id": "bench_general_01",
+    "category": "general",
+    "question": "What does a Python dictionary store?",
+    "reference": "Key-value pairs, where each key maps to a value."
+  },
+  {
+    "id": "bench_general_02",
+    "category": "general",
+    "question": "What is 45 divided by 5?",
+    "reference": "9."
+  },
+  {
+    "id": "bench_general_03",
+    "category": "general",
+    "question": "What does pro bono mean?",
+    "reference": "Professional work provided free of charge, typically for the public good."
+  },
+  {
+    "id": "bench_policy_01",
+    "category": "document",
+    "question": "What's the maximum number of people in a Nimbus Starter workspace?",
+    "reference": "Up to 3 users."
+  },
+  {
+    "id": "bench_policy_02",
+    "category": "document",
+    "question": "For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",
+    "reference": "Up to 20 users and 30 days of audit log retention."
+  },
+  {
+    "id": "bench_unknown_01",
+    "category": "unanswerable",
+    "question": "What currency does Nimbus charge for the Pro plan?",
+    "reference": "The document does not specify a billing currency. Do not infer one."
+  },
+  {
+    "id": "bench_compare_01",
+    "category": "document",
+    "question": "Compare Nimbus Starter and Pro on audit log retention and single sign-on.",
+    "reference": "Starter retains audit logs for 7 days and does not include single sign-on. Pro retains them for 30 days and includes single sign-on."
+  },
+  {
+    "id": "bench_compare_02",
+    "category": "document",
+    "question": "How many more users can a Nimbus Pro workspace support than a Starter workspace?",
+    "reference": "17 more users. Pro supports up to 20 and Starter supports up to 3."
+  },
+  {
+    "id": "bench_compare_03",
+    "category": "document",
+    "question": "Which Nimbus plan includes single sign-on and keeps audit logs longer?",
+    "reference": "Nimbus Pro. It includes single sign-on and retains audit logs for 30 days, compared with 7 days for Starter."
+  }
+]

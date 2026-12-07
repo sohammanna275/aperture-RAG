@@ -99,9 +99,15 @@ def main(argv=None):
         action="store_true",
         help="Evaluate automatic routing alongside the three fixed pipelines.",
     )
+    parser.add_argument(
+        "--cases",
+        type=Path,
+        default=CASES_PATH,
+        help="Path to a JSON file containing evaluation questions.",
+    )
     args = parser.parse_args(argv)
 
-    cases = json.loads(CASES_PATH.read_text(encoding="utf-8"))
+    cases = json.loads(args.cases.read_text(encoding="utf-8"))
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

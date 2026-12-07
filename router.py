@@ -24,8 +24,9 @@ def choose_route(question):
         raise ValueError("The routing question must not be empty.")
 
     words = re.findall(r"[a-z0-9]+", question.casefold())
-    tokens = set(words)
     normalized_question = " ".join(words)
+    policy_text = re.sub(r"\bpro bono\b", "", normalized_question)
+    tokens = set(policy_text.split())
 
     has_policy_word = bool(tokens & POLICY_WORDS)
 
