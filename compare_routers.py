@@ -20,12 +20,28 @@ def main():
         type=Path,
         default=Path("learning_data/router_expanded.joblib"),
     )
+    parser.add_argument(
+        "--bandit-policy",
+        type=Path,
+        help="Compare a saved bandit policy with the rules.",
+    )
     args = parser.parse_args()
 
     cases = json.loads(args.cases.read_text(encoding="utf-8"))
-    artifact = joblib.load(args.model)
-    model = artifact["model"]
-    actions = artifact["actions"]
+    bandit_policy = None
+    if args.bandit_policy:
+        actions = ("direct", "standard", "deep")
+        bandit_policy = json.loads(args.bandit_policy.read_text(encoding="utf-8"))
+        if set(bandit_policy) != set(actions) or any(
+            action not in actions for action in bandit_policy.values()
+        ):
+            parser.error("Expected one valid bandit action per rule suggestion.")
+        candidate_name = "bandit"
+    else:
+        artifact = joblib.load(args.model)
+        model = artifact["model"]
+        actions = artifact["actions"]
+        candidate_name = "learned"
 
     records = [
         json.loads(line)
@@ -41,17 +57,20 @@ def main():
     if len(records) != len(expected) or set(by_key) != expected:
         parser.error("Expected one saved answer per question and route.")
 
-    scores = {"learned": [], "rules": []}
+    scores = {candidate_name: [], "rules": []}
 
     for case in cases:
         case_id = case["id"]
         question = case["question"]
-        predicted_rewards = model.predict([question])[0]
-        learned_route = actions[predicted_rewards.argmax()]
         rule_route = choose_route(question)["route"]
+        if bandit_policy is None:
+            predicted_rewards = model.predict([question])[0]
+            candidate_route = actions[predicted_rewards.argmax()]
+        else:
+            candidate_route = bandit_policy[rule_route]
 
         picks = {
-            "learned": by_key[case_id, learned_route],
+            candidate_name: by_key[case_id, candidate_route],
             "rules": by_key[case_id, rule_route],
         }
 
@@ -76,7 +95,7 @@ def main():
 
         print(f"{case_id} | " + " | ".join(details))
 
-    print(f"\nQuestions scored for both routers: {len(scores['learned'])}/{len(cases)}")
+    print(f"\nQuestions scored for both routers: {len(scores[candidate_name])}/{len(cases)}")
     for name, rows in scores.items():
         if rows:
             route_counts = Counter(route for route, _, _, _ in rows)

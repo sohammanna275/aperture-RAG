@@ -85,3 +85,23 @@ Train the model from the saved training rows, then compare it with the rules usi
 ~~~
 
 The first command shows a leave-one-question-out comparison on the training questions before fitting the saved model on all 21. The second command scores the final eight questions. For a new live evaluation, pass a case file to `evaluate.py` with `--cases` and add `--include-auto` to include the rule-based Auto mode alongside the three fixed pipelines.
+
+### Contextual bandit experiment
+
+The offline epsilon-greedy simulator uses the rule-based router's suggestion as its context. On each round, it chooses a pipeline and updates its estimate using the saved reward for that choice. After training, its frozen policy keeps Direct and Standard and sends Deep questions to Standard.
+
+Both routers were scored on the same [reviewed pipeline outcomes](evaluation_results/reviewed/20261210T130718_524392Z.jsonl) for eight fresh questions.
+
+| Router | Correct | Mean recorded time | Mean reward |
+| --- | ---: | ---: | ---: |
+| Rule-based | 5/8 | 4.84 s | 0.528 |
+| Contextual bandit | 5/8 | 5.02 s | 0.525 |
+
+On the six questions where the routes differed, Deep averaged 4.92 seconds and Standard averaged 5.15 seconds. Standard finished faster on zero of those six questions. The scores use the saved grades, which required fraction notation for the workspace-limit ratio question. The rule-based router remains the default.
+
+Recreate the frozen policy and score it against the reviewed results offline.
+
+~~~powershell
+.\.venv\Scripts\python.exe -B simulate_bandit.py
+.\.venv\Scripts\python.exe -B compare_routers.py .\evaluation_results\reviewed\20261210T130718_524392Z.jsonl --cases .\routing_bandit_test.json --bandit-policy .\learning_data\bandit_policy.json
+~~~
