@@ -1,0 +1,14 @@
+[
+  {"id": "train_general_01", "category": "general", "question": "What is 15 percent of 80?", "reference": "12."},
+  {"id": "train_general_02", "category": "general", "question": "In Python, what is the difference between a set and a tuple?", "reference": "A set is an unordered collection of unique items. A tuple is ordered and immutable, and it can contain duplicates."},
+  {"id": "train_general_03", "category": "general", "question": "What does a starter culture do when making yogurt?", "reference": "It introduces bacteria that ferment milk sugar and acidify the milk, helping it become yogurt."},
+  {"id": "train_general_04", "category": "general", "question": "How many minutes are in three quarters of an hour?", "reference": "45 minutes."},
+  {"id": "train_policy_01", "category": "document", "question": "Under Nimbus Starter's stated retention policy, is an 8-day-old audit log still within the retention window?", "reference": "No. Starter retains audit logs for 7 days."},
+  {"id": "train_policy_02", "category": "document", "question": "What does the Nimbus policy say the company is used for?", "reference": "Nimbus is a fictional company used for the demonstration."},
+  {"id": "train_policy_03", "category": "document", "question": "Can a team of 18 fit under the Nimbus Pro workspace cap?", "reference": "Yes. Pro supports up to 20 users per workspace."},
+  {"id": "train_unknown_01", "category": "unanswerable", "question": "How many admin accounts does Nimbus Pro allow per workspace?", "reference": "The document gives a total workspace limit of 20 users but does not specify a separate limit for admin accounts."},
+  {"id": "train_compare_01", "category": "document", "question": "Which Nimbus plan can fit a four-person team and also give it single sign-on?", "reference": "Pro only. It supports up to 20 users and includes single sign-on. Starter supports up to 3 users and does not include single sign-on."},
+  {"id": "train_compare_02", "category": "document", "question": "If a team switches from Nimbus Pro to Starter, how many days of audit log retention does it lose, and what happens to single sign-on?", "reference": "It loses 23 days of retention, going from 30 to 7 days, and it loses single sign-on."},
+  {"id": "train_compare_03", "category": "document", "question": "Is Nimbus a real company, and does its Starter plan include single sign-on?", "reference": "Nimbus is fictional and used for the demonstration. Starter does not include single sign-on."},
+  {"id": "train_mixed_01", "category": "document", "question": "Which Nimbus plan includes single sign-on, and does the policy say whether that sign-on supports SAML?", "reference": "Pro includes single sign-on. The document does not specify whether it supports SAML."}
+]

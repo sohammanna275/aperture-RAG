@@ -1,0 +1,28 @@
+case_id,question,action,correct,elapsed_seconds,input_tokens,output_tokens,reward
+bench_general_01,What does a Python dictionary store?,direct,1,8.805189300008351,36,264,0.8239
+bench_general_01,What does a Python dictionary store?,standard,1,5.296537400005036,266,54,0.8941
+bench_general_01,What does a Python dictionary store?,deep,1,10.688235900001018,266,23,0.8
+bench_general_02,What is 45 divided by 5?,standard,1,4.516719200008083,269,32,0.9097
+bench_general_02,What is 45 divided by 5?,deep,1,4.585041899990756,269,19,0.9083
+bench_general_02,What is 45 divided by 5?,direct,1,2.2689450999896508,39,11,0.9546
+bench_general_03,What does pro bono mean?,deep,0,4.823219300000346,266,53,-0.0965
+bench_general_03,What does pro bono mean?,direct,1,3.2347727000014856,36,197,0.9353
+bench_general_03,What does pro bono mean?,standard,0,4.446167400004924,266,40,-0.0889
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,direct,0,2.2618377000035252,42,16,-0.0452
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,standard,1,4.547437900007935,294,50,0.9091
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,deep,1,4.724223800003529,294,50,0.9055
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",direct,0,2.9676726999896346,47,115,-0.0594
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",standard,1,4.6898449000000255,299,62,0.9062
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",deep,1,4.711033300001873,299,62,0.9058
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,standard,1,4.563590999998269,269,52,0.9087
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,deep,0,4.767512999998871,291,65,-0.0954
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,direct,0,2.30386549999821,39,21,-0.0461
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,deep,1,5.182941599996411,295,136,0.8963
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,direct,0,5.433767800001078,43,572,-0.1087
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,standard,1,5.392685300001176,295,182,0.8921
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,direct,0,3.4077388000005158,44,209,-0.0682
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,standard,1,4.771051900010207,296,61,0.9046
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,deep,1,4.701051999989431,296,73,0.906
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,direct,0,2.3263600999925984,42,36,-0.0465
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,standard,1,5.153504299989436,294,119,0.8969
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,deep,1,4.8257680000097025,294,86,0.9035

@@ -1,0 +1,64 @@
+case_id,question,action,correct,elapsed_seconds,input_tokens,output_tokens,reward
+bench_general_01,What does a Python dictionary store?,direct,1,8.805189300008351,36,264,0.8239
+bench_general_01,What does a Python dictionary store?,standard,1,5.296537400005036,266,54,0.8941
+bench_general_01,What does a Python dictionary store?,deep,1,10.688235900001018,266,23,0.8
+bench_general_02,What is 45 divided by 5?,standard,1,4.516719200008083,269,32,0.9097
+bench_general_02,What is 45 divided by 5?,deep,1,4.585041899990756,269,19,0.9083
+bench_general_02,What is 45 divided by 5?,direct,1,2.2689450999896508,39,11,0.9546
+bench_general_03,What does pro bono mean?,deep,0,4.823219300000346,266,53,-0.0965
+bench_general_03,What does pro bono mean?,direct,1,3.2347727000014856,36,197,0.9353
+bench_general_03,What does pro bono mean?,standard,0,4.446167400004924,266,40,-0.0889
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,direct,0,2.2618377000035252,42,16,-0.0452
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,standard,1,4.547437900007935,294,50,0.9091
+bench_policy_01,What's the maximum number of people in a Nimbus Starter workspace?,deep,1,4.724223800003529,294,50,0.9055
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",direct,0,2.9676726999896346,47,115,-0.0594
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",standard,1,4.6898449000000255,299,62,0.9062
+bench_policy_02,"For Nimbus Pro, what's the workspace user limit and how long are audit logs kept?",deep,1,4.711033300001873,299,62,0.9058
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,standard,1,4.563590999998269,269,52,0.9087
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,deep,0,4.767512999998871,291,65,-0.0954
+bench_unknown_01,What currency does Nimbus charge for the Pro plan?,direct,0,2.30386549999821,39,21,-0.0461
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,deep,1,5.182941599996411,295,136,0.8963
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,direct,0,5.433767800001078,43,572,-0.1087
+bench_compare_01,Compare Nimbus Starter and Pro on audit log retention and single sign-on.,standard,1,5.392685300001176,295,182,0.8921
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,direct,0,3.4077388000005158,44,209,-0.0682
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,standard,1,4.771051900010207,296,61,0.9046
+bench_compare_02,How many more users can a Nimbus Pro workspace support than a Starter workspace?,deep,1,4.701051999989431,296,73,0.906
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,direct,0,2.3263600999925984,42,36,-0.0465
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,standard,1,5.153504299989436,294,119,0.8969
+bench_compare_03,Which Nimbus plan includes single sign-on and keeps audit logs longer?,deep,1,4.8257680000097025,294,86,0.9035
+train_general_01,What is 15 percent of 80?,direct,1,5.746618100005435,40,83,0.8851
+train_general_01,What is 15 percent of 80?,standard,1,5.618889599994873,292,96,0.8876
+train_general_01,What is 15 percent of 80?,deep,1,41.447506900003646,269,29,0.8
+train_general_02,"In Python, what is the difference between a set and a tuple?",standard,0,4.798236100003123,272,93,-0.096
+train_general_02,"In Python, what is the difference between a set and a tuple?",deep,1,5.113642099997378,272,147,0.8977
+train_general_02,"In Python, what is the difference between a set and a tuple?",direct,0,4.076836499996716,43,347,-0.0815
+train_general_03,What does a starter culture do when making yogurt?,deep,0,4.750524899995071,268,78,-0.095
+train_general_03,What does a starter culture do when making yogurt?,direct,1,2.665251900005387,39,96,0.9467
+train_general_03,What does a starter culture do when making yogurt?,standard,0,4.880040199990617,268,113,-0.0976
+train_general_04,How many minutes are in three quarters of an hour?,direct,1,3.1356437999929767,40,186,0.9373
+train_general_04,How many minutes are in three quarters of an hour?,standard,0,5.845784799996181,292,258,-0.1169
+train_general_04,How many minutes are in three quarters of an hour?,deep,0,4.3660860999953,269,29,-0.0873
+train_policy_01,"Under Nimbus Starter's stated retention policy, is an 8-day-old audit log still within the retention window?",standard,1,4.737512200008496,303,66,0.9052
+train_policy_01,"Under Nimbus Starter's stated retention policy, is an 8-day-old audit log still within the retention window?",deep,1,4.813064599991776,303,64,0.9037
+train_policy_01,"Under Nimbus Starter's stated retention policy, is an 8-day-old audit log still within the retention window?",direct,0,2.4908452999952715,51,71,-0.0498
+train_policy_02,What does the Nimbus policy say the company is used for?,deep,1,6.255530700000236,271,27,0.8749
+train_policy_02,What does the Nimbus policy say the company is used for?,direct,0,2.383931100004702,41,49,-0.0477
+train_policy_02,What does the Nimbus policy say the company is used for?,standard,1,4.378092599989031,270,25,0.9124
+train_policy_03,Can a team of 18 fit under the Nimbus Pro workspace cap?,direct,0,3.3668098999914946,44,215,-0.0673
+train_policy_03,Can a team of 18 fit under the Nimbus Pro workspace cap?,standard,0,4.583146499993745,296,63,-0.0917
+train_policy_03,Can a team of 18 fit under the Nimbus Pro workspace cap?,deep,1,4.7637982000014745,296,92,0.9047
+train_unknown_01,How many admin accounts does Nimbus Pro allow per workspace?,standard,0,4.454296099997009,292,49,-0.0891
+train_unknown_01,How many admin accounts does Nimbus Pro allow per workspace?,deep,0,4.538957299999311,292,32,-0.0908
+train_unknown_01,How many admin accounts does Nimbus Pro allow per workspace?,direct,0,2.809902199995122,40,124,-0.0562
+train_compare_01,Which Nimbus plan can fit a four-person team and also give it single sign-on?,deep,1,5.009862500010058,298,122,0.8998
+train_compare_01,Which Nimbus plan can fit a four-person team and also give it single sign-on?,direct,0,2.7510659999970812,46,110,-0.055
+train_compare_01,Which Nimbus plan can fit a four-person team and also give it single sign-on?,standard,1,4.756068600006984,298,96,0.9049
+train_compare_02,"If a team switches from Nimbus Pro to Starter, how many days of audit log retention does it lose, and what happens to single sign-on?",direct,0,3.3312232000025688,58,220,-0.0666
+train_compare_02,"If a team switches from Nimbus Pro to Starter, how many days of audit log retention does it lose, and what happens to single sign-on?",standard,1,5.07941610000853,310,138,0.8984
+train_compare_02,"If a team switches from Nimbus Pro to Starter, how many days of audit log retention does it lose, and what happens to single sign-on?",deep,1,5.102711300001829,310,141,0.8979
+train_compare_03,"Is Nimbus a real company, and does its Starter plan include single sign-on?",standard,1,4.76216930001101,274,79,0.9048
+train_compare_03,"Is Nimbus a real company, and does its Starter plan include single sign-on?",deep,0,4.681972599995788,297,64,-0.0936
+train_compare_03,"Is Nimbus a real company, and does its Starter plan include single sign-on?",direct,0,2.592513700001291,45,88,-0.0519
+train_mixed_01,"Which Nimbus plan includes single sign-on, and does the policy say whether that sign-on supports SAML?",deep,1,4.670549399990705,302,57,0.9066
+train_mixed_01,"Which Nimbus plan includes single sign-on, and does the policy say whether that sign-on supports SAML?",direct,0,2.8093238000001293,50,126,-0.0562
+train_mixed_01,"Which Nimbus plan includes single sign-on, and does the policy say whether that sign-on supports SAML?",standard,1,4.55033940001158,302,69,0.909

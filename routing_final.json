@@ -1,0 +1,10 @@
+[
+  {"id": "final_general_01", "category": "general", "question": "What is a starter motor used for in a car?", "reference": "It turns the engine over so the engine can start."},
+  {"id": "final_general_02", "category": "general", "question": "What is the difference between a primary key and a foreign key in a database?", "reference": "A primary key uniquely identifies a row in its table. A foreign key references a key in another table or in the same table."},
+  {"id": "final_general_03", "category": "general", "question": "What is the area of a rectangle that is 7 meters long and 4 meters wide?", "reference": "28 square meters."},
+  {"id": "final_policy_01", "category": "document", "question": "If a Nimbus Pro workspace already has 19 users, how many more can join before it hits its cap?", "reference": "One more user. The workspace limit is 20."},
+  {"id": "final_unknown_01", "category": "unanswerable", "question": "Can Nimbus Starter users export audit logs as CSV?", "reference": "The document does not state whether audit logs can be exported as CSV."},
+  {"id": "final_compare_01", "category": "document", "question": "On which Nimbus plans would a 10-day-old audit log still be within the stated retention window?", "reference": "Pro only. Its retention window is 30 days, while Starter's is 7 days."},
+  {"id": "final_compare_02", "category": "document", "question": "A two-person team wants to choose a Nimbus plan. Which plans fit the team, and which of those include single sign-on?", "reference": "Both plans fit two users. Only Pro includes single sign-on."},
+  {"id": "final_compare_03", "category": "document", "question": "How many days of audit log retention would a Nimbus Starter workspace gain by switching to Pro, and what is the new retention period?", "reference": "It gains 23 days, going from 7 days to 30 days."}
+]
